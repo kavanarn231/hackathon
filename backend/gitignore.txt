@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+logs/*.log
+*.db
+*.sqlite3
+uploads/*
+legacy_backend/uploads/*
+model/*
