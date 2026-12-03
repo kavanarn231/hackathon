@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <title>New Screening | RetinaCare Screening</title>
+  <link rel="icon" href="assets/images/retina-screening-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/upload.js" defer></script>
+</head>
+<body data-page="upload" data-title="New screening">
+  <div id="sidebar-mount"></div>
+  <div class="app-main">
+    <div id="header-mount"></div>
+    <main class="page-content">
+      <div class="demo-banner" role="note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Demo data only. Do not enter real patient information.</span></div>
+      <section class="page-heading"><div><h2>Upload retina image</h2><p>Create a pending screening record for a registered patient.</p></div></section>
+      <section class="card-panel upload-card">
+        <div class="panel-header"><h3 class="panel-title">Screening details</h3><span class="status-badge status-pending"><i class="fa-solid fa-circle" aria-hidden="true"></i> Pending analysis</span></div>
+        <div class="panel-body">
+          <div class="alert alert-info py-2 mb-4 d-none" id="no-patients-message" role="status">
+            No patients are available. <a href="patients.html" class="alert-link">Register a patient first.</a>
+          </div>
+          <form id="upload-form">
+            <div class="mb-4">
+              <label class="form-label" for="patient-select">Select patient</label>
+              <select class="form-select" id="patient-select" required><option value="">Loading patients…</option></select>
+              <div class="form-hint">Only local demo patient records appear here.</div>
+            </div>
+            <div class="mb-3">
+              <span class="form-label d-block">Fundus image</span>
+              <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Choose a JPG or PNG retina image, or drop it here">
+                <span class="drop-zone-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span>
+                <strong>Drop your image here or browse</strong>
+                <span>JPG, JPEG, or PNG · Maximum 5 MB</span>
+              </div>
+              <input class="visually-hidden" id="retina-image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-label="Choose retina image">
+              <div class="file-error" id="file-error" role="alert" aria-live="polite"></div>
+              <div class="upload-preview d-none" id="upload-preview">
+                <img id="preview-image" alt="Preview of selected retina image">
+                <div><div class="upload-preview-name" id="preview-file-name"></div><div class="upload-preview-size" id="preview-file-size"></div><button class="btn btn-sm btn-outline-secondary" type="button" id="remove-image"><i class="fa-solid fa-xmark me-1" aria-hidden="true"></i>Remove image</button></div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+              <a class="btn btn-outline-secondary" href="dashboard.html">Cancel</a>
+              <button class="btn btn-primary" id="submit-screening" type="submit" disabled><i class="fa-solid fa-arrow-right me-1" aria-hidden="true"></i> Save screening</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="footer-mount"></div>
+  </div>
+</body>
+</html>

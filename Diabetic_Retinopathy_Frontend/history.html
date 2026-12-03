@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <title>Screening History | RetinaCare Screening</title>
+  <link rel="icon" href="assets/images/retina-screening-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/history.js" defer></script>
+</head>
+<body data-page="history" data-title="Screening history">
+  <div id="sidebar-mount"></div>
+  <div class="app-main">
+    <div id="header-mount"></div>
+    <main class="page-content">
+      <div class="demo-banner" role="note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Demo data only. Do not enter real patient information.</span></div>
+      <section class="page-heading"><div><h2>Screening history</h2><p>Search local screening records and open their reports.</p></div><a class="btn btn-primary" href="upload.html"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i> New screening</a></section>
+      <section class="card-panel">
+        <div class="panel-header flex-wrap">
+          <div><h3 class="panel-title">All screenings</h3><span class="text-secondary micro-copy" id="history-count">0 results</span></div>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="search-control search-medium"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="visually-hidden" for="history-search">Search by patient name or ID</label><input class="form-control" id="history-search" type="search" placeholder="Search name or ID"></div>
+            <div><label class="visually-hidden" for="history-filter">Filter by classification</label><select class="form-select" id="history-filter"><option>All</option><option>No DR</option><option>Mild DR</option><option>Severe DR</option><option>Pending</option></select></div>
+          </div>
+        </div>
+        <div class="table-wrap" id="history-table">
+          <table class="app-table">
+            <thead><tr><th>Patient ID</th><th>Patient name</th><th>Screening date</th><th>Classification</th><th><span class="visually-hidden">Details</span></th></tr></thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state d-none" id="history-empty"><div class="empty-state-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div><h3>No matching screenings</h3><p>Try changing your search or filter, or create a new screening.</p><a class="btn btn-soft mt-3" href="upload.html">Start a screening</a></div>
+      </section>
+    </main>
+    <div id="footer-mount"></div>
+  </div>
+</body>
+</html>

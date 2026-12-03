@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <title>Screening Report | RetinaCare Screening</title>
+  <link rel="icon" href="assets/images/retina-screening-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/results.js" defer></script>
+</head>
+<body data-page="results" data-title="Screening report">
+  <div id="sidebar-mount"></div>
+  <div class="app-main">
+    <div id="header-mount"></div>
+    <main class="page-content">
+      <div class="demo-banner no-print" role="note"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Demo data only. Do not enter real patient information.</span></div>
+      <section class="page-heading no-print">
+        <div><h2>Screening report</h2><p>Review the saved image and current screening status.</p></div>
+        <button class="btn btn-primary" id="print-report" type="button"><i class="fa-solid fa-print me-1" aria-hidden="true"></i> Download / print report</button>
+      </section>
+      <section class="empty-state card-panel d-none" id="result-missing">
+        <div class="empty-state-icon"><i class="fa-solid fa-file-circle-question" aria-hidden="true"></i></div>
+        <h3>Screening not found</h3><p>This screening record is unavailable in local storage.</p>
+        <a class="btn btn-soft mt-3" href="history.html">Go to screening history</a>
+      </section>
+      <div class="results-stack d-none" id="screening-report">
+        <div class="print-report-header">
+          <img src="assets/images/retina-screening-logo.svg" alt="RetinaCare logo">
+          <div><strong>RetinaCare</strong><span>Diabetic retinopathy screening report</span></div>
+        </div>
+        <section class="card-panel">
+          <div class="panel-header"><div><h3 class="panel-title">Patient and screening details</h3><span class="table-secondary-text">Screening ID: <strong id="result-screening-id"></strong></span></div><span class="status-badge status-pending" id="result-classification">Pending</span></div>
+          <div class="panel-body">
+            <div class="report-meta">
+              <div class="meta-box"><span>Patient name</span><strong id="result-patient-name">—</strong></div>
+              <div class="meta-box"><span>Patient ID</span><strong id="result-patient-id">—</strong></div>
+              <div class="meta-box"><span>Screening date</span><strong id="result-date">—</strong></div>
+              <div class="meta-box"><span>Age</span><strong id="result-patient-age">—</strong></div>
+              <div class="meta-box"><span>Gender</span><strong id="result-patient-gender">—</strong></div>
+              <div class="meta-box"><span>Analysis status</span><strong>Not connected</strong></div>
+            </div>
+          </div>
+        </section>
+        <div class="result-main-grid">
+          <section class="card-panel">
+            <div class="panel-header"><h3 class="panel-title">Uploaded retina image</h3></div>
+            <div class="panel-body">
+              <img class="report-image d-none" id="result-image" alt="">
+              <div class="empty-state py-4 d-none" id="result-image-empty"><div class="empty-state-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div><h3>Image preview unavailable</h3><p>The image was not retained in local browser storage.</p></div>
+            </div>
+          </section>
+          <section class="card-panel">
+            <div class="panel-header"><h3 class="panel-title">Classification</h3></div>
+            <div class="panel-body">
+              <div class="classification-notice mb-3"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div><strong>AI analysis is not connected yet.</strong>No prediction or confidence score has been generated for this screening.</div></div>
+              <div class="classification-grid">
+                <article class="classification-card" data-classification="No DR"><h3>No DR</h3><p>Awaiting analysis</p></article>
+                <article class="classification-card" data-classification="Mild DR"><h3>Mild DR</h3><p>Awaiting analysis</p></article>
+                <article class="classification-card" data-classification="Severe DR"><h3>Severe DR</h3><p>Awaiting analysis</p></article>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="card-panel">
+          <div class="panel-header"><h3 class="panel-title">General referral information</h3><span class="text-secondary micro-copy">Informational only</span></div>
+          <div class="panel-body">
+            <div class="guidance-item"><strong>No DR</strong><p>Discuss routine eye-exam timing with a qualified eye-care professional, based on individual clinical history.</p></div>
+            <div class="guidance-item"><strong>Mild DR</strong><p>Arrange follow-up with an ophthalmologist or eye-care professional to discuss appropriate monitoring.</p></div>
+            <div class="guidance-item"><strong>Severe DR</strong><p>Promptly contact an ophthalmologist for a comprehensive examination and individualized guidance.</p></div>
+          </div>
+        </section>
+        <div class="disclaimer"><strong>Important:</strong> This tool is a screening aid and not a medical diagnosis. Consult a qualified ophthalmologist.</div>
+      </div>
+    </main>
+    <div id="footer-mount"></div>
+  </div>
+</body>
+</html>

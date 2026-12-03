@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="description" content="Offline-capable diabetic retinopathy screening workflow demo.">
+  <title>Sign in | RetinaCare Screening</title>
+  <link rel="icon" href="assets/images/retina-screening-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-page="login">
+  <main class="auth-page">
+    <section class="auth-visual" aria-label="Project introduction">
+      <a class="auth-brand" href="index.html">
+        <img src="assets/images/retina-screening-logo.svg" alt="RetinaCare logo">
+        <span>RetinaCare <span class="brand-caption">SCREENING WORKSPACE</span></span>
+      </a>
+      <div class="auth-hero">
+        <span class="eyebrow">Offline-capable screening demo</span>
+        <h1>Thoughtful tools for earlier eye care.</h1>
+        <p>A simple, privacy-conscious workflow concept for diabetic retinopathy screening. Designed for local demonstration and education.</p>
+      </div>
+      <div class="auth-visual-footer">Educational prototype · No clinical analysis is performed</div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="auth-form-card">
+        <div class="d-flex align-items-center gap-2 mb-4 d-lg-none">
+          <img src="assets/images/retina-screening-logo.svg" alt="RetinaCare logo" width="42" height="42">
+          <strong>RetinaCare</strong>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="lead-copy">Sign in to your local screening workspace.</p>
+        <div class="demo-banner" role="note">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <span>Demo data only. Do not enter real patient information.</span>
+        </div>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input class="form-control" id="username" name="username" type="text" autocomplete="username" minlength="3" required>
+            <div class="field-error" id="username-error" aria-live="polite"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-field">
+              <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+              <button class="password-toggle" id="toggle-password" type="button" aria-label="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="field-error" id="password-error" aria-live="polite"></div>
+          </div>
+          <div class="field-error mb-2" id="login-error" role="alert" aria-live="assertive"></div>
+          <button class="btn btn-primary w-100 py-2" type="submit">Sign in <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></button>
+        </form>
+        <div class="demo-credentials"><strong>Demo credentials</strong><br>Username: <code>admin</code> &nbsp; Password: <code>admin123</code></div>
+        <p class="text-secondary auth-footnote mt-4 mb-0">This is a frontend-only prototype. No real authentication or medical diagnosis is provided.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
